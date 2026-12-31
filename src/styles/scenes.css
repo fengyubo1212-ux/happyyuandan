@@ -1,0 +1,560 @@
+/* ================= 星河来信 · 场景样式 ================= */
+
+/* ---------- 场景容器 ---------- */
+
+.stage-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.btn-primary {
+  border-color: rgba(244, 213, 141, 0.55);
+  color: var(--c-champagne-light);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 22px rgba(244, 213, 141, 0.22);
+}
+
+/* ---------- 场景 2 · 倒计时 ---------- */
+
+.count-grid {
+  margin-top: 2.2em;
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 4vw, 28px);
+}
+
+.count-block {
+  min-width: clamp(56px, 18vw, 92px);
+}
+
+.count-num {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 9vw, 3.6rem);
+  color: var(--c-champagne-light);
+  line-height: 1.15;
+  text-shadow: 0 0 26px rgba(244, 213, 141, 0.25);
+}
+
+.count-num span {
+  display: inline-block;
+  animation: count-flip 0.5s var(--ease-out);
+}
+
+.count-label {
+  margin-top: 0.5em;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  opacity: 0.55;
+}
+
+.count-note {
+  margin-top: 2.4em;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  opacity: 0.5;
+}
+
+@keyframes count-flip {
+  from {
+    opacity: 0;
+    transform: translateY(-0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 场景 3 · 信封 ---------- */
+
+.env-scene {
+  margin: 3.4em 0 2.6em;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+}
+
+.env-float {
+  position: relative;
+  cursor: pointer;
+}
+
+.env {
+  position: relative;
+  width: clamp(240px, 66vw, 320px);
+  height: clamp(163px, 45vw, 218px);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.env-float:hover .env {
+  transform: scale(1.035);
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(165deg, #17295a 0%, #0c1734 60%, #101b3a 100%);
+  border: 1px solid rgba(244, 213, 141, 0.3);
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.5),
+    0 0 44px rgba(244, 213, 141, 0.12),
+    inset 0 0 0 1px rgba(244, 213, 141, 0.08);
+}
+
+.env-trim {
+  position: absolute;
+  inset: 7px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px rgba(244, 213, 141, 0.22);
+  pointer-events: none;
+}
+
+/* 信封内信纸（拆开时升起） */
+.env-letter {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 7%;
+  bottom: 9%;
+  z-index: 1;
+  background: linear-gradient(180deg, #fdfaf2 0%, #f7f3ea 100%);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.env-letter-line {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(122, 106, 79, 0.22);
+}
+
+.env-letter-dot {
+  align-self: flex-end;
+  width: 10px;
+  height: 10px;
+  margin-top: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fbe7b8, #c9a35c);
+  opacity: 0.85;
+}
+
+/* 前袋（左右斜襟 + 下兜） */
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.env-pocket::before,
+.env-pocket::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 52%;
+  height: 100%;
+  background: linear-gradient(160deg, #1b2f63 0%, #101b3a 70%);
+  filter: drop-shadow(0 0 1px rgba(244, 213, 141, 0.45));
+}
+
+.env-pocket::before {
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.env-pocket::after {
+  right: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.env-pocket-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64%;
+  z-index: 2;
+  clip-path: polygon(2% 0, 50% 40%, 98% 0, 98% 97%, 2% 97%);
+  background: linear-gradient(180deg, #182c5e 0%, #0d1836 100%);
+  border-radius: 0 0 10px 10px;
+  filter: drop-shadow(0 -1px 1px rgba(244, 213, 141, 0.35));
+}
+
+/* 翻盖 */
+.env-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  z-index: 4;
+  clip-path: polygon(2% 0, 98% 0, 50% 78%);
+  background: linear-gradient(180deg, #20366e 0%, #101b3a 72%);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  transform-origin: top center;
+}
+
+/* 蜡封 */
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fbe7b8, #f4d58d 42%, #c9a35c 78%, #a8823f);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    0 0 18px rgba(244, 213, 141, 0.35),
+    inset 0 -3px 6px rgba(120, 90, 40, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: #8a6a2f;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 柔光扫过 */
+.env-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: 14px;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.08) 45%, transparent 60%);
+  pointer-events: none;
+  animation: env-sheen 6.5s ease-in-out infinite;
+}
+
+@keyframes env-sheen {
+  0%,
+  62%,
+  100% {
+    opacity: 0.16;
+  }
+  10% {
+    opacity: 0.55;
+  }
+}
+
+/* 蜡封碎裂火花（全局挂载） */
+.env-spark {
+  position: fixed;
+  z-index: 55;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--c-champagne);
+  box-shadow: 0 0 8px rgba(244, 213, 141, 0.9);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- 场景 4 · 信纸 ---------- */
+
+.letter-scene {
+  width: min(94vw, 520px);
+}
+
+.letter-paper {
+  position: relative;
+  max-height: min(80vh, 640px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 10px;
+  padding: clamp(22px, 6vw, 42px);
+  text-align: left;
+  color: #3c3427;
+  background-color: #f7f3ea;
+  background-image:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 252, 244, 0.9) 0%, rgba(247, 243, 234, 0) 60%),
+    repeating-linear-gradient(0deg, rgba(150, 130, 95, 0.05) 0 1px, transparent 1px 3px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 106, 47, 0.35) transparent;
+}
+
+.letter-greeting {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 5vw, 1.55rem);
+  margin-bottom: 1.1em;
+}
+
+.letter-p {
+  font-size: clamp(0.95rem, 4vw, 1.05rem);
+  line-height: 2.0;
+  margin-bottom: 0.9em;
+}
+
+.letter-cheer {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 6.5vw, 2rem);
+  color: #a8823f;
+  margin: 0.9em 0 0.4em;
+}
+
+.letter-sign {
+  text-align: right;
+  color: #7a6a4f;
+  font-size: 0.92rem;
+  margin-top: 1em;
+}
+
+.letter-actions {
+  margin-top: 1.9em;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-paper {
+  appearance: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  color: #8a6a2f;
+  background: transparent;
+  border: 1px solid rgba(138, 106, 47, 0.45);
+  border-radius: 999px;
+  padding: 0.62em 1.9em;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.btn-paper:hover {
+  border-color: rgba(138, 106, 47, 0.8);
+  background: rgba(138, 106, 47, 0.08);
+}
+
+/* ---------- 场景 5 · 烟花标题 ---------- */
+
+.fw-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 8vw, 3.4rem);
+  letter-spacing: 0.18em;
+  color: var(--c-warm);
+  text-shadow: 0 0 30px rgba(244, 213, 141, 0.35);
+}
+
+.fw-cn {
+  margin-top: 0.7em;
+  font-size: clamp(1.3rem, 5.5vw, 2rem);
+  letter-spacing: 0.3em;
+  color: var(--c-champagne-light);
+}
+
+/* ---------- 场景 6 · 许愿星 ---------- */
+
+.wish-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.wish-center {
+  position: absolute;
+  top: 11%;
+  left: 0;
+  right: 0;
+}
+
+.wish-bottom {
+  position: absolute;
+  bottom: 13%;
+  left: 0;
+  right: 0;
+}
+
+.wish-star {
+  position: absolute;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fff,
+    rgba(244, 213, 141, 0.9) 38%,
+    rgba(244, 213, 141, 0.14) 74%,
+    transparent
+  );
+  cursor: pointer;
+  animation: star-breathe 3.4s ease-in-out infinite;
+  transition: filter 0.2s;
+}
+
+.wish-star:hover {
+  filter: brightness(1.5) drop-shadow(0 0 10px rgba(244, 213, 141, 0.8));
+}
+
+@keyframes star-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.wish-spark {
+  position: fixed;
+  z-index: 45;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-champagne);
+  box-shadow: 0 0 8px rgba(244, 213, 141, 0.9);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.wish-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  padding: 0 var(--safe-x);
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 4.6vw, 1.45rem);
+  line-height: 1.8;
+  color: var(--c-warm);
+  text-shadow: 0 0 18px rgba(244, 213, 141, 0.4);
+  pointer-events: none;
+  animation: wish-life 3.4s ease both;
+}
+
+@keyframes wish-life {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  10% {
+    opacity: 1;
+    transform: none;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- 场景 7 · 结束页 ---------- */
+
+.ending-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 6.8vw, 2.5rem);
+  line-height: 1.8;
+}
+
+.ending-sub {
+  margin-top: 1.2em;
+  font-size: clamp(0.7rem, 2.6vw, 0.9rem);
+  letter-spacing: 0.4em;
+  opacity: 0.7;
+}
+
+.ending-actions {
+  margin-top: 2.8em;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #fbe7b8, #f4d58d);
+  color: #4a3a12;
+  border-color: transparent;
+}
+
+.btn-gold:hover {
+  color: #4a3a12;
+  box-shadow: 0 0 24px rgba(244, 213, 141, 0.35);
+}
+
+.ending-toast {
+  margin-top: 1.6em;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  opacity: 0.75;
+  word-break: break-all;
+  max-width: min(88vw, 460px);
+}
+
+/* ---------- 常驻音乐控制 ---------- */
+
+.music-control {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 243, 234, 0.25);
+  background: rgba(16, 27, 58, 0.35);
+  backdrop-filter: blur(6px);
+  color: var(--c-champagne-light);
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    color 0.3s,
+    opacity 0.3s;
+}
+
+.music-btn:hover {
+  border-color: rgba(244, 213, 141, 0.6);
+}
+
+.music-btn--off {
+  color: var(--c-warm);
+  opacity: 0.6;
+}
+
+.music-btn--unavailable {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.music-vol {
+  width: 84px;
+  accent-color: var(--c-champagne);
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+/* ---------- 减弱动效适配 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .wish-star,
+  .env-shine {
+    animation: none;
+  }
+  .wish-text,
+  .count-num span {
+    animation-duration: 0.01s;
+  }
+}

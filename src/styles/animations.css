@@ -1,0 +1,54 @@
+/* ================= 星河来信 · 动画关键帧 =================
+   Phase 3 起场景动画由 GSAP 编排，这里只保留纯 CSS 的基础过渡。 */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.anim-fade-in {
+  animation: fade-in 1.2s var(--ease-out) both;
+}
+
+.anim-fade-up {
+  animation: fade-up 1s var(--ease-out) both;
+}
+
+.anim-breathe {
+  animation: breathe 3.6s ease-in-out infinite;
+}
+
+/* 尊重系统减弱动效设置 */
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-in,
+  .anim-fade-up,
+  .anim-breathe {
+    animation-duration: 0.01s;
+    animation-iteration-count: 1;
+  }
+}
